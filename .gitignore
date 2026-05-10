@@ -1,0 +1,17 @@
+# Ignore installed lock (setiap environment ada sendiri)
+config/installed.lock
+
+# Ignore uploaded files
+uploads/*
+!uploads/.gitkeep
+
+# Ignore OS files
+.DS_Store
+Thumbs.db
+
+# Ignore IDE files
+.vscode/
+.idea/
+
+# Ignore logs
+*.log

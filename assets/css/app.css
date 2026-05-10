@@ -1,0 +1,72 @@
+/* Smooth dark mode transitions */
+*, *::before, *::after {
+    transition-property: background-color, border-color, color;
+    transition-duration: 200ms;
+    transition-timing-function: ease;
+}
+
+/* Override transition for hover animations so they feel instant */
+a, button, [role="button"] {
+    transition-duration: 150ms;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #f1f5f9; }
+::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 3px; }
+.dark ::-webkit-scrollbar-track { background: #1e293b; }
+::-webkit-scrollbar-thumb:hover { background: #64748b; }
+
+/* Status badges */
+.badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 9999px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+/* Table responsive */
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+/* Card hover lift */
+.card-hover {
+    transition: transform 150ms ease, box-shadow 150ms ease;
+}
+.card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px -5px rgba(0,0,0,.12);
+}
+
+/* Form focus ring */
+input:focus, select:focus, textarea:focus {
+    outline: 2px solid #3b82f6;
+    outline-offset: 2px;
+}
+.dark input:focus, .dark select:focus, .dark textarea:focus {
+    outline-color: #60a5fa;
+}
+
+/* Avatar circle */
+.avatar-ring {
+    border: 3px solid #3b82f6;
+    object-fit: cover;
+}
+
+/* Flash messages */
+.flash-success { background: #d1fae5; border-left: 4px solid #10b981; color: #065f46; }
+.flash-error   { background: #fee2e2; border-left: 4px solid #ef4444; color: #991b1b; }
+.flash-info    { background: #dbeafe; border-left: 4px solid #3b82f6; color: #1e40af; }
+.flash-warning { background: #fef3c7; border-left: 4px solid #f59e0b; color: #92400e; }
+
+.dark .flash-success { background: #064e3b; border-left-color: #34d399; color: #a7f3d0; }
+.dark .flash-error   { background: #7f1d1d; border-left-color: #f87171; color: #fecaca; }
+.dark .flash-info    { background: #1e3a5f; border-left-color: #60a5fa; color: #bfdbfe; }
+.dark .flash-warning { background: #78350f; border-left-color: #fbbf24; color: #fde68a; }
+
+/* Stat card gradient accents */
+.stat-blue   { border-top: 4px solid #3b82f6; }
+.stat-green  { border-top: 4px solid #10b981; }
+.stat-yellow { border-top: 4px solid #f59e0b; }
+.stat-orange { border-top: 4px solid #f97316; }

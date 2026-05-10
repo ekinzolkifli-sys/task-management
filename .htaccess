@@ -1,0 +1,32 @@
+Options -Indexes
+
+# Block direct access to sensitive directories
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block direct access to backend folders
+    RewriteRule ^(config|models|controllers|includes|languages)(/|$) - [F,L]
+
+    # Block installer SQL schema from direct download
+    RewriteRule ^install/schema\.sql$ - [F,L]
+
+    # Block lock file
+    RewriteRule ^config/installed\.lock$ - [F,L]
+</IfModule>
+
+# Deny access to hidden files
+<FilesMatch "^\.">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# PHP security headers
+<IfModule mod_headers.c>
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-XSS-Protection "1; mode=block"
+    Header set X-Content-Type-Options "nosniff"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Disable PHP error display in production (comment out for development)
+# php_flag display_errors Off
