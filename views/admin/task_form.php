@@ -103,6 +103,65 @@
             </div>
         </form>
     </div>
+
+    <?php if ($task && isset($taskFiles)): ?>
+    <!-- Attached files section (edit mode only) -->
+    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-sm p-8 mt-6">
+        <div class="flex items-center justify-between mb-4">
+            <h3 class="text-base font-semibold text-gray-800 dark:text-white flex items-center gap-2">
+                📎 <?= __t('attached_files') ?> <span class="text-gray-400 text-sm">(<?= count($taskFiles) ?>)</span>
+            </h3>
+            <a href="index.php?page=files"
+               class="text-xs text-blue-600 hover:text-blue-700 font-medium">
+                <?= __t('file_manager') ?> →
+            </a>
+        </div>
+
+        <?php if (empty($taskFiles)): ?>
+        <div class="py-8 text-center text-gray-400 dark:text-gray-500 text-sm">
+            <?= __t('no_files') ?>
+        </div>
+        <?php else: ?>
+        <div class="space-y-2">
+            <?php foreach ($taskFiles as $f): ?>
+            <?php
+            $isImage = str_starts_with($f['mime_type'], 'image/');
+            $isPdf   = $f['mime_type'] === 'application/pdf';
+            $icon = $isImage ? '🖼️' : ($isPdf ? '📄' : (str_contains($f['mime_type'], 'word') ? '📝' : (str_contains($f['mime_type'], 'sheet') || str_contains($f['mime_type'], 'excel') ? '📊' : (str_contains($f['mime_type'], 'zip') ? '🗜️' : '📁'))));
+            ?>
+            <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-gray-50 dark:bg-gray-700/40">
+                <div class="flex items-center gap-3 min-w-0 flex-1">
+                    <span class="text-2xl flex-shrink-0"><?= $icon ?></span>
+                    <div class="min-w-0 flex-1">
+                        <p class="text-sm font-medium text-gray-900 dark:text-white truncate"><?= h($f['original_name']) ?></p>
+                        <p class="text-xs text-gray-400 dark:text-gray-500">
+                            <?= number_format($f['file_size'] / 1024, 1) ?> KB · <?= h($f['uploader_name'] ?? '-') ?>
+                        </p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-1.5 flex-shrink-0">
+                    <a href="index.php?page=files&action=download&id=<?= $f['id'] ?>"
+                       class="text-xs bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 hover:bg-blue-100 px-3 py-1.5 rounded-lg transition">
+                        ⬇ <?= __t('download') ?>
+                    </a>
+                    <form id="del-af-<?= $f['id'] ?>" method="POST" action="index.php?page=files&action=delete" class="inline">
+                        <?= CSRF::field() ?>
+                        <input type="hidden" name="id" value="<?= $f['id'] ?>">
+                        <input type="hidden" name="back" value="page=admin&action=edit_task&id=<?= $task['id'] ?>">
+                    </form>
+                    <button type="button"
+                            data-confirm="<?= h(__t('confirm_delete')) ?>"
+                            data-form="del-af-<?= $f['id'] ?>"
+                            class="text-xs bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 hover:bg-red-100 px-3 py-1.5 rounded-lg transition">
+                        🗑
+                    </button>
+                </div>
+            </div>
+            <?php endforeach; ?>
+        </div>
+        <?php endif; ?>
+    </div>
+    <?php endif; ?>
 </div>
 
 <?php require_once __DIR__ . '/../../includes/footer.php'; ?>

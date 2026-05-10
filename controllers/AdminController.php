@@ -2,6 +2,7 @@
 require_once __DIR__ . '/../includes/csrf.php';
 require_once __DIR__ . '/../models/Task.php';
 require_once __DIR__ . '/../models/User.php';
+require_once __DIR__ . '/../models/TaskFile.php';
 
 // Admin only
 if ($_SESSION['role'] !== 'admin') {
@@ -59,6 +60,7 @@ if ($action === 'edit_task') {
     $task = $taskModel->getById($id);
     if (!$task) { setFlash('error', __t('task_not_found')); redirect('admin', ['action' => 'list_tasks']); }
     $teamUsers = $userModel->getUsersByRole('team');
+    $taskFiles = (new TaskFile())->getByTask($id);
 
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         CSRF::verify($_POST['_token'] ?? '');

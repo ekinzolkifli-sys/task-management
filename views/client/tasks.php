@@ -40,6 +40,7 @@
                         <th class="px-6 py-3 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider"><?= __t('task_description') ?></th>
                         <th class="px-6 py-3 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider"><?= __t('task_status') ?></th>
                         <th class="px-6 py-3 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider"><?= __t('created_at') ?></th>
+                        <th class="px-6 py-3 text-center text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider"><?= __t('files') ?></th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-gray-100 dark:divide-gray-700">
@@ -63,6 +64,12 @@
                         </td>
                         <td class="px-6 py-4 text-gray-400 dark:text-gray-500 text-xs whitespace-nowrap">
                             <?= h(date('d M Y', strtotime($task['created_at']))) ?>
+                        </td>
+                        <td class="px-6 py-4 text-center">
+                            <a href="index.php?page=client&action=task_files&id=<?= $task['id'] ?>"
+                               class="inline-flex items-center gap-1 text-xs bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 hover:bg-blue-100 dark:hover:bg-blue-900/50 px-3 py-1.5 rounded-lg transition">
+                                📁 <?= __t('view_files') ?>
+                            </a>
                         </td>
                     </tr>
                     <?php endforeach; ?>

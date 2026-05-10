@@ -46,6 +46,10 @@ switch ($page) {
         require_once __DIR__ . '/controllers/ClientController.php';
         break;
 
+    case 'files':
+        require_once __DIR__ . '/controllers/FileController.php';
+        break;
+
     default:
         $pageTitle = '404 — ' . SITE_NAME;
         require_once __DIR__ . '/views/error.php';

@@ -47,6 +47,9 @@ function navLink(string $page, string $label, string $current, string $extra = '
                 <?php else: ?>
                     <?= navLink('client', __t('my_tasks'), $currentPage) ?>
                 <?php endif; ?>
+                <?php if ($userRole === 'admin' || $userRole === 'team'): ?>
+                    <?= navLink('files', __t('file_manager'), $currentPage) ?>
+                <?php endif; ?>
                 <?= navLink('profile', __t('my_profile'), $currentPage) ?>
             </div>
 
@@ -125,6 +128,9 @@ function navLink(string $page, string $label, string $current, string $extra = '
                 <a href="index.php?page=team" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md"><?= __t('my_tasks') ?></a>
             <?php else: ?>
                 <a href="index.php?page=client" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md"><?= __t('my_tasks') ?></a>
+            <?php endif; ?>
+            <?php if ($userRole === 'admin' || $userRole === 'team'): ?>
+                <a href="index.php?page=files" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md"><?= __t('file_manager') ?></a>
             <?php endif; ?>
             <a href="index.php?page=profile" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md"><?= __t('my_profile') ?></a>
             <a href="logout.php" class="block px-4 py-2 text-sm text-red-600 hover:bg-red-50 dark:hover:bg-gray-700 rounded-md font-medium"><?= __t('logout') ?></a>
